@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="Capps is getting Royal Fitness ready. Please be patient while we put the finishing touches in place.">
+  <title>Royal Fitness — Almost Ready</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #111310;
+      --panel: #1b1e18;
+      --paper: #f3f2ec;
+      --muted: #b6b8ae;
+      --lime: #c6f36a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 5vw, 56px);
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(198, 243, 106, .12), transparent 34rem),
+        radial-gradient(ellipse at 92% 88%, rgba(198, 243, 106, .08), transparent 30rem),
+        var(--ink);
+      color: var(--paper);
+      font: 16px/1.65 "DM Sans", "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(243, 242, 236, .12) .7px, transparent .7px);
+      background-size: 24px 24px;
+      content: "";
+      opacity: .14;
+      pointer-events: none;
+    }
+
+    main { width: min(100%, 760px); }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(30px, 7vw, 72px);
+      border: 1px solid rgba(243, 242, 236, .12);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(31, 35, 27, .98), rgba(20, 22, 18, .98));
+      box-shadow: 0 32px 100px rgba(0, 0, 0, .38);
+    }
+
+    .card::before {
+      position: absolute;
+      z-index: -1;
+      right: -170px;
+      bottom: -240px;
+      width: 430px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(198, 243, 106, .14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(198, 243, 106, .025), 0 0 0 68px rgba(198, 243, 106, .02);
+      content: "";
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--paper);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      aspect-ratio: 1;
+      place-items: center;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 800;
+      clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+    }
+
+    .eyebrow {
+      margin: clamp(48px, 8vw, 78px) 0 16px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    h1 span { color: var(--lime); }
+
+    .message {
+      max-width: 540px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+    }
+
+    .note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+      color: #d9dccf;
+      font-size: 13px;
+    }
+
+    .note-mark {
+      display: grid;
+      width: 24px;
+      aspect-ratio: 1;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(198, 243, 106, .14);
+      color: var(--lime);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 38px;
+      padding: 13px 18px;
+      border: 1px solid rgba(198, 243, 106, .42);
+      border-radius: 999px;
+      color: var(--lime);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .back-link:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="pageTitle">
+      <a class="brand" href="index.html" aria-label="Royal Fitness home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Royal Fitness</span>
+      </a>
+      <p class="eyebrow">A little more patience, a lot more heart</p>
+      <h1 id="pageTitle">Capps is still working his ass off to get everything <span>set up.</span></h1>
+      <p class="message">Please be patient until the website is ready. We’re putting care into every detail, and we can’t wait to welcome you to Royal Fitness.</p>
+      <div class="note"><span class="note-mark" aria-hidden="true">✦</span><span>Membership purchases aren’t available just yet.</span></div>
+      <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to Royal Fitness</a>
+    </section>
+  </main>
+</body>
+</html>
