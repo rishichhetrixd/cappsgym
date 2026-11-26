@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="FORGE — training built around you. Find your strength with expert coaching, world-class classes, and a community that keeps you moving.">
+  <title>FORGE — Find Your Strength</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111310;
+      --panel: #191b17;
+      --panel-light: #22241f;
+      --paper: #f3f2ec;
+      --muted: #a4a69e;
+      --lime: #c6f36a;
+      --line: rgba(243, 242, 236, .12);
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .section { padding: 104px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-display); }
+    h2 { margin: 12px 0 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.02; letter-spacing: -.055em; }
+    .section-heading p { max-width: 370px; margin-bottom: 4px; color: var(--muted); line-height: 1.7; }
+
+    .topbar { position: sticky; z-index: 20; top: 0; background: rgba(17, 19, 16, .91); border-bottom: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 22px var(--font-display); letter-spacing: -.07em; }
+    .brand-mark { width: 25px; height: 25px; display: grid; place-items: center; background: var(--lime); color: var(--ink); font-size: 14px; clip-path: polygon(0 0,100% 0,100% 72%,72% 100%,0 100%); }
+    .nav-links { display: flex; align-items: center; gap: 31px; color: #c6c7c1; font-size: 13px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--lime); }
+    .button { min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 0; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer; transition: background .2s, transform .2s; }
+    .button:hover { background: #d7ff8b; transform: translateY(-2px); }
+    .button-dark { background: var(--panel-light); color: var(--paper); }
+    .button-dark:hover { background: #30332b; }
+    .button svg { width: 15px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+
+    .hero { min-height: 660px; position: relative; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #111310 0%, rgba(17,19,16,.96) 32%, rgba(17,19,16,.36) 78%, rgba(17,19,16,.35) 100%), linear-gradient(0deg, #111310 0%, transparent 28%), url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85") center 48% / cover; opacity: .8; }
+    .hero-inner { position: relative; z-index: 1; padding: 94px 0 105px; }
+    .hero-copy { max-width: 650px; }
+    .hero h1 { margin: 19px 0 22px; font-size: clamp(62px, 9.5vw, 112px); line-height: .88; letter-spacing: -.085em; text-transform: uppercase; }
+    .hero h1 span { color: var(--lime); }
+    .hero-copy > p { max-width: 440px; margin-bottom: 30px; color: #c0c1ba; font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-stats { display: flex; gap: 45px; margin-top: 60px; }
+    .stat strong { display: block; font: 600 25px var(--font-display); }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .hero-index { position: absolute; right: 0; bottom: 60px; color: rgba(243,242,236,.7); font: 12px var(--font-display); letter-spacing: .08em; }
+
+    .ticker { overflow: hidden; border-bottom: 1px solid var(--line); background: var(--lime); color: var(--ink); }
+    .ticker-track { min-width: max-content; display: flex; align-items: center; gap: 32px; padding: 16px 0; animation: ticker 30s linear infinite; }
+    .ticker span { font: 700 12px var(--font-display); letter-spacing: .14em; }
+    .ticker b { font-size: 16px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .classes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .class-card { min-height: 360px; position: relative; display: flex; align-items: end; overflow: hidden; padding: 26px; background: var(--panel); }
+    .class-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,11,9,.96), rgba(10,11,9,.04) 78%), var(--card-image) center / cover; transition: transform .5s; }
+    .class-card:hover::before { transform: scale(1.05); }
+    .class-card-content { position: relative; z-index: 1; width: 100%; }
+    .card-top { display: flex; justify-content: space-between; color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .class-card h3 { margin: 48px 0 8px; font-size: 28px; letter-spacing: -.04em; }
+    .class-card p { margin-bottom: 21px; color: #c3c4bd; font-size: 13px; line-height: 1.6; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; }
+    .text-link span { color: var(--lime); transition: transform .2s; }
+    .text-link:hover span { transform: translateX(4px); }
+    .image-strength { --card-image: url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80"); }
+    .image-conditioning { --card-image: url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"); }
+    .image-mobility { --card-image: url("https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80"); }
+
+    .split { display: grid; grid-template-columns: .95fr 1.05fr; gap: 80px; align-items: center; }
+    .coach-image { min-height: 485px; position: relative; background: linear-gradient(0deg, rgba(10,11,9,.2), transparent), url("https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1100&q=85") center / cover; }
+    .coach-stamp { position: absolute; right: -25px; bottom: 28px; width: 112px; height: 112px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font: 700 12px var(--font-display); text-align: center; transform: rotate(12deg); }
+    .feature-list { margin: 30px 0; padding: 0; list-style: none; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .feature-list li:last-child { border-bottom: 1px solid var(--line); }
+    .check { flex: 0 0 22px; height: 22px; display: grid; place-items: center; background: rgba(198,243,106,.13); color: var(--lime); font-size: 12px; }
+    .feature-list strong { display: block; margin-bottom: 4px; font: 600 15px var(--font-display); }
+    .feature-list small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .pricing { background: #161814; }
+    .pricing-top { align-items: center; }
+    .billing-switch { display: inline-flex; align-items: center; gap: 12px; padding: 6px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .billing-switch button { padding: 9px 12px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+    .billing-switch button.active { background: var(--lime); color: var(--ink); font-weight: 700; }
+    .save { color: var(--lime); font-size: 10px; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .plan { position: relative; padding: 30px; border: 1px solid var(--line); background: var(--panel); }
+    .plan.featured { border-color: var(--lime); }
+    .popular { position: absolute; top: 0; right: 0; padding: 8px 12px; background: var(--lime); color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .plan h3 { margin: 5px 0 24px; font-size: 22px; }
+    .price { margin-bottom: 7px; font: 600 43px var(--font-display); letter-spacing: -.06em; }
+    .price small { color: var(--muted); font: 400 12px var(--font-body); letter-spacing: 0; }
+    .plan > p { min-height: 37px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .plan ul { min-height: 142px; margin: 22px 0; padding: 0; list-style: none; }
+    .plan li { padding: 8px 0; color: #d0d1cb; font-size: 12px; }
+    .plan li::before { content: "＋"; margin-right: 9px; color: var(--lime); }
+    .plan .button { width: 100%; }
+
+    .bmi-area { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .bmi-box { padding: 30px; background: var(--panel); border: 1px solid var(--line); }
+    .bmi-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+    label { display: block; margin-bottom: 8px; color: #d1d2cb; font-size: 11px; }
+    .field input, .field select, .join-form input, .join-form select { width: 100%; height: 47px; padding: 0 13px; border: 1px solid var(--line); outline: 0; background: #111310; color: var(--paper); }
+    .field input:focus, .field select:focus, .join-form input:focus, .join-form select:focus { border-color: var(--lime); }
+    .bmi-form .button { grid-column: 1 / -1; margin-top: 4px; }
+    .bmi-result { display: none; grid-column: 1 / -1; padding: 14px; background: rgba(198,243,106,.1); border-left: 2px solid var(--lime); font-size: 13px; line-height: 1.6; }
+    .bmi-result.show { display: block; }
+    .bmi-result strong { color: var(--lime); }
+
+    .quote { padding: 84px 0; background: var(--lime); color: var(--ink); }
+    .quote-inner { max-width: 840px; margin: auto; text-align: center; }
+    .quote .eyebrow { color: #37431f; }
+    .quote blockquote { margin: 22px 0 26px; font: 600 clamp(28px, 4vw, 48px)/1.13 var(--font-display); letter-spacing: -.055em; }
+    .quote cite { font-size: 12px; font-style: normal; font-weight: 700; }
+
+    .faq-list { max-width: 820px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { width: 100%; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border: 0; background: none; text-align: left; font: 600 17px var(--font-display); cursor: pointer; }
+    .faq-question span:last-child { color: var(--lime); font-size: 21px; transition: transform .2s; }
+    .faq-answer { max-height: 0; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 1.7; transition: max-height .3s ease, padding .3s; }
+    .faq-item.open .faq-answer { max-height: 130px; padding: 0 35px 20px 0; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    .footer { padding: 55px 0 24px; border-top: 1px solid var(--line); background: #0c0d0b; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; padding-bottom: 46px; }
+    .footer-about { max-width: 300px; margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .footer-links { display: flex; gap: 70px; }
+    .footer-links strong { display: block; margin-bottom: 16px; font: 600 12px var(--font-display); }
+    .footer-links a, .footer-links p { display: block; margin: 8px 0; color: var(--muted); font-size: 11px; }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid var(--line); color: #777a71; font-size: 10px; }
+
+    .modal { position: fixed; z-index: 50; inset: 0; display: none; place-items: center; padding: 20px; background: rgba(0,0,0,.72); backdrop-filter: blur(7px); }
+    .modal.open { display: grid; }
+    .modal-card { width: min(460px, 100%); position: relative; padding: 34px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 25px 100px rgba(0,0,0,.45); }
+    .modal-card h2 { margin-bottom: 10px; font-size: 35px; }
+    .modal-card > p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .modal-close { position: absolute; top: 15px; right: 15px; width: 35px; height: 35px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 20px; }
+    .join-form { display: grid; gap: 13px; margin-top: 24px; }
+    .join-form .button { width: 100%; margin-top: 4px; }
+    .toast { position: fixed; z-index: 60; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 15px 20px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .rep-game-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+    .rep-game-layout > div:first-child > p { max-width: 390px; margin: 18px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .rep-game { padding: 26px; border: 1px solid var(--line); background: var(--panel); }
+    .rep-game-top, .rep-game-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .rep-game-top { margin-bottom: 20px; }
+    .rep-game-label { color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+    .rep-timer { font: 600 18px var(--font-display); }
+    .deadlift-scene { height: 112px; display: grid; place-items: center; margin-bottom: 8px; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, rgba(198,243,106,.08), transparent 68%); }
+    .deadlift-scene svg { width: min(100%, 300px); height: 112px; overflow: visible; }
+    .deadlift-head { fill: var(--panel); stroke: var(--lime); stroke-width: 3; }
+    .deadlift-skeleton { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .deadlift-bar { fill: var(--lime); }
+    .deadlift-bar-grip { stroke: #d7d8d1; stroke-width: 5; stroke-linecap: round; }
+    .deadlift-floor { stroke: var(--line); stroke-width: 2; }
+    .rep-game.lifted .deadlift-barbell { animation: deadlift-bar-lift .72s ease both; }
+    @keyframes deadlift-bar-lift { 0%, 16%, 100% { transform: translateY(0); } 42%, 76% { transform: translateY(-22px); } }
+    .rep-track { height: 44px; position: relative; overflow: hidden; background: #10110f; border: 1px solid var(--line); }
+    .rep-target { position: absolute; top: 0; bottom: 0; left: 42%; width: 18%; background: rgba(198,243,106,.2); border-right: 1px solid var(--lime); border-left: 1px solid var(--lime); }
+    .rep-marker { position: absolute; z-index: 1; top: 0; bottom: 0; left: 4%; width: 3px; background: var(--paper); box-shadow: 0 0 10px rgba(243,242,236,.65); transform: translateX(-50%); }
+    .rep-track-hints { display: flex; justify-content: space-between; margin: 8px 0 22px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+    .rep-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 20px; }
+    .rep-stat { padding: 11px 12px; background: #111310; }
+    .rep-stat strong { display: block; font: 600 20px var(--font-display); }
+    .rep-stat span { color: var(--muted); font-size: 9px; letter-spacing: .08em; }
+    .rep-game-controls select { min-height: 45px; flex: 1; padding: 0 11px; border: 1px solid var(--line); background: #111310; color: var(--paper); }
+    .rep-game-controls .button { min-height: 45px; }
+    .rep-game-controls .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .rep-lift-button { min-width: 125px; }
+    .rep-game-message { min-height: 20px; margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @media (max-width: 800px) {
+      .rep-game-layout { grid-template-columns: 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 800px) {
+      .nav-links { gap: 18px; }
+      .nav > .button { display: none; }
+      .hero { min-height: 610px; }
+      .hero::before { background-position: 58% center; }
+      .classes-grid { grid-template-columns: 1fr 1fr; }
+      .class-card:last-child { grid-column: 1 / -1; min-height: 300px; }
+      .split { gap: 40px; }
+      .coach-image { min-height: 430px; }
+      .plans { grid-template-columns: 1fr 1fr; }
+      .plan:last-child { grid-column: 1 / -1; }
+      .bmi-area { gap: 35px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 36px, 480px); }
+      .section { padding: 76px 0; }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 65px; left: 0; right: 0; display: none; padding: 18px 24px 24px; background: #111310; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: grid; gap: 0; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .hero { min-height: 650px; }
+      .hero::before { background-image: linear-gradient(90deg, rgba(17,19,16,.89), rgba(17,19,16,.45)), linear-gradient(0deg, #111310 0%, transparent 38%), url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80"); background-position: 62% center; }
+      .hero-inner { padding: 75px 0 92px; }
+      .hero h1 { font-size: clamp(58px, 16vw, 84px); }
+      .hero-copy > p { font-size: 14px; }
+      .hero-stats { gap: 24px; margin-top: 46px; }
+      .stat strong { font-size: 21px; }
+      .stat span { font-size: 9px; }
+      .hero-index { display: none; }
+      .section-heading { display: block; margin-bottom: 30px; }
+      .section-heading p { margin-top: 17px; }
+      .classes-grid { grid-template-columns: 1fr; }
+      .class-card, .class-card:last-child { grid-column: auto; min-height: 330px; }
+      .split, .bmi-area { grid-template-columns: 1fr; gap: 36px; }
+      .coach-image { min-height: 350px; margin-right: 12px; }
+      .coach-stamp { right: -10px; }
+      .pricing-top { display: flex; align-items: start; flex-direction: column; }
+      .plans { grid-template-columns: 1fr; }
+      .plan:last-child { grid-column: auto; }
+      .plan ul { min-height: 0; }
+      .bmi-box { padding: 22px; }
+      .quote { padding: 66px 0; }
+      .faq-question { font-size: 15px; }
+      .footer-main { flex-direction: column; }
+      .footer-links { gap: 38px; }
+      .footer-bottom { flex-direction: column; }
+      .modal-card { padding: 27px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="FORGE home"><span class="brand-mark">F</span>FORGE</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#training">Training</a>
+        <a href="#coaching">Our approach</a>
+        <a href="#membership">Membership</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button class="button" data-join>Start your free week <span aria-hidden="true">↗</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Your work. Your strength. Your story.</div>
+          <h1>Built<br>by <span>you.</span></h1>
+          <p>More than a gym. A space to get stronger, find your people, and show up as your best self — every single day.</p>
+          <div class="hero-actions">
+            <button class="button" data-join>Claim your free week <span aria-hidden="true">↗</span></button>
+            <a class="button button-dark" href="#training">Explore training <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>4.9/5</strong><span>MEMBER RATING</span></div>
+            <div class="stat"><strong>30+</strong><span>WEEKLY CLASSES</span></div>
+            <div class="stat"><strong>1,200</strong><span>STRONGER MEMBERS</span></div>
+          </div>
+        </div>
+        <div class="hero-index">01 — 04 &nbsp; / &nbsp; FIND YOUR FLOW</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Train together, get stronger">
+      <div class="ticker-track" aria-hidden="true">
+        <span>SHOW UP FOR YOURSELF</span><b>✳</b><span>FIND YOUR STRONG</span><b>✳</b><span>GOOD ENERGY ONLY</span><b>✳</b><span>SHOW UP FOR YOURSELF</span><b>✳</b><span>FIND YOUR STRONG</span><b>✳</b><span>GOOD ENERGY ONLY</span><b>✳</b><span>SHOW UP FOR YOURSELF</span><b>✳</b><span>FIND YOUR STRONG</span><b>✳</b><span>GOOD ENERGY ONLY</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section wrap" id="training">
+      <div class="section-heading">
+        <div><div class="eyebrow">Find your kind of strong</div><h2>Training that<br>moves with you.</h2></div>
+        <p>Every body is different. That’s why we’ve got more than one way to move. Pick your pace, find your people, and make it yours.</p>
+      </div>
+      <div class="classes-grid">
+        <article class="class-card image-strength">
+          <div class="class-card-content"><div class="card-top"><span>01 / Strength</span><span>45 min</span></div><h3>Lift &amp; build</h3><p>Get confident with the weights. Expert-led sessions, real progress, no ego.</p><a class="text-link" href="#membership">Explore strength <span>↗</span></a></div>
+        </article>
+        <article class="class-card image-conditioning">
+          <div class="class-card-content"><div class="card-top"><span>02 / Conditioning</span><span>40 min</span></div><h3>Push your pace</h3><p>High energy, good music, and the kind of sweat that leaves you smiling.</p><a class="text-link" href="#membership">Explore conditioning <span>↗</span></a></div>
+        </article>
+        <article class="class-card image-mobility">
+          <div class="class-card-content"><div class="card-top"><span>03 / Recovery</span><span>50 min</span></div><h3>Reset &amp; restore</h3><p>Make space to breathe, move well, and feel good in your body again.</p><a class="text-link" href="#membership">Explore recovery <span>↗</span></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="coaching">
+      <div class="wrap split">
+        <div class="coach-image" role="img" aria-label="A coach helping a member with their training"><div class="coach-stamp">BETTER<br>TOGETHER<br>✳</div></div>
+        <div>
+          <div class="eyebrow">A little more personal</div>
+          <h2>Good coaching<br>changes everything.</h2>
+          <p style="margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.75">No cookie-cutter plans here. Our coaches get to know you, meet you where you are, and help you build a routine you’ll actually look forward to.</p>
+          <ul class="feature-list">
+            <li><span class="check">✓</span><div><strong>Coaches who know your name</strong><small>Real humans, thoughtful guidance, and support that meets you where you are.</small></div></li>
+            <li><span class="check">✓</span><div><strong>A plan that fits your life</strong><small>Flexible training options that work around your schedule and your goals.</small></div></li>
+            <li><span class="check">✓</span><div><strong>Progress worth celebrating</strong><small>Small wins count. We’ll help you notice them, build on them, and keep going.</small></div></li>
+          </ul>
+          <button class="button" data-join>Meet your coach <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="membership">
+      <div class="wrap">
+        <div class="section-heading pricing-top">
+          <div><div class="eyebrow">Invest in feeling good</div><h2>Your membership,<br>your move.</h2></div>
+          <div class="billing-switch" aria-label="Choose billing period"><button class="active" data-billing="monthly" aria-pressed="true">Monthly</button><button data-billing="yearly" aria-pressed="false">Yearly <span class="save">SAVE 20%</span></button></div>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="eyebrow">The essential</div><h3>Open Gym</h3>
+            <div class="price" data-monthly="29" data-yearly="23">$29<small> / month</small></div>
+            <p>Your space, your schedule. Come in and make it happen.</p>
+            <ul><li>Full gym floor access</li><li>Personal workout app</li><li>Locker room &amp; amenities</li></ul>
+            <button class="button button-dark" data-join data-plan="Open Gym">Choose Open Gym <span>↗</span></button>
+          </article>
+          <article class="plan featured">
+            <div class="popular">MOST LOVED</div><div class="eyebrow">The full experience</div><h3>All Access</h3>
+            <div class="price" data-monthly="59" data-yearly="47">$59<small> / month</small></div>
+            <p>Classes, coaching, and all the good stuff — all in one place.</p>
+            <ul><li>Everything in Open Gym</li><li>Unlimited group classes</li><li>Monthly coach check-in</li><li>Bring a friend each month</li></ul>
+            <button class="button" data-join data-plan="All Access">Choose All Access <span>↗</span></button>
+          </article>
+          <article class="plan">
+            <div class="eyebrow">The personal touch</div><h3>1:1 Coaching</h3>
+            <div class="price" data-monthly="119" data-yearly="95">$119<small> / month</small></div>
+            <p>Focused coaching and a plan that’s built entirely around you.</p>
+            <ul><li>Everything in All Access</li><li>Weekly personal training</li><li>Custom training plan</li><li>Priority class booking</li></ul>
+            <button class="button button-dark" data-join data-plan="1:1 Coaching">Choose Coaching <span>↗</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="bmi-area">
+        <div><div class="eyebrow">A starting point, not a finish line</div><h2>Get to know<br>your numbers.</h2><p style="max-width:420px;margin-top:18px;color:var(--muted);font-size:14px;line-height:1.75">Curious about your BMI? Use this quick calculator as a general reference. It’s one small data point — not a measure of your worth or overall health.</p></div>
+        <div class="bmi-box">
+          <div class="eyebrow">BMI calculator</div>
+          <form class="bmi-form" id="bmiForm">
+            <div class="field"><label for="height">Height (cm)</label><input id="height" name="height" type="number" min="100" max="250" placeholder="e.g. 170" required></div>
+            <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" min="25" max="350" step="0.1" placeholder="e.g. 68" required></div>
+            <button class="button" type="submit">Calculate my BMI <span>↗</span></button>
+            <div class="bmi-result" id="bmiResult" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="repRushTitle">
+      <div class="rep-game-layout">
+        <div><div class="eyebrow">Quick break</div><h2 id="repRushTitle">Rep rush.</h2><p>Hit the lift button when the marker crosses the green zone. Stack clean reps before the 30-second set ends.</p></div>
+        <div class="rep-game" id="repGame">
+          <div class="rep-game-top"><span class="rep-game-label">TIMING IS EVERYTHING</span><span class="rep-timer" id="repTimer">00:30</span></div>
+          <div class="deadlift-scene">
+            <svg viewBox="0 0 300 140" role="img" aria-label="Stick figure performing a deadlift">
+              <line class="deadlift-floor" x1="75" y1="132" x2="225" y2="132"></line>
+              <circle class="deadlift-head" cx="151" cy="37" r="9">
+                <animate attributeName="cy" values="37;19;37" keyTimes="0;0.45;1" dur="0.72s" begin="indefinite" id="deadliftHeadMotion"></animate>
+              </circle>
+              <path class="deadlift-skeleton" d="M151 46 L162 55 L147 82 M162 55 L174 76 L174 108 M161 57 L181 78 L181 108 M147 82 L158 105 L157 130 M147 82 L138 106 L139 130">
+                <animate attributeName="d" values="M151 46 L162 55 L147 82 M162 55 L174 76 L174 108 M161 57 L181 78 L181 108 M147 82 L158 105 L157 130 M147 82 L138 106 L139 130;M151 28 L151 42 L151 78 M151 42 L139 63 L139 86 M151 42 L163 63 L163 86 M151 78 L160 104 L159 130 M151 78 L141 104 L142 130;M151 46 L162 55 L147 82 M162 55 L174 76 L174 108 M161 57 L181 78 L181 108 M147 82 L158 105 L157 130 M147 82 L138 106 L139 130" keyTimes="0;0.45;1" dur="0.72s" begin="indefinite" id="deadliftPose"></animate>
+              </path>
+              <g class="deadlift-barbell">
+                <line class="deadlift-bar-grip" x1="116" y1="111" x2="184" y2="111"></line>
+                <rect class="deadlift-bar" x="108" y="101" width="8" height="20" rx="2"></rect>
+                <rect class="deadlift-bar" x="184" y="101" width="8" height="20" rx="2"></rect>
+              </g>
+            </svg>
+          </div>
+          <div class="rep-track" role="img" aria-label="Moving timing marker. Lift when it enters the green zone."><div class="rep-target"></div><div class="rep-marker" id="repMarker"></div></div>
+          <div class="rep-track-hints" aria-hidden="true"><span>TOO EARLY</span><span>HIT THE GREEN</span><span>TOO LATE</span></div>
+          <div class="rep-stats">
+            <div class="rep-stat"><strong id="repCount">0</strong><span>GOOD REPS</span></div>
+            <div class="rep-stat"><strong id="repStreak">0</strong><span>BEST STREAK</span></div>
+            <div class="rep-stat"><strong id="repVolume">0 kg</strong><span>VOLUME</span></div>
+          </div>
+          <div class="rep-game-controls">
+            <select id="repWeight" aria-label="Choose bar weight">
+              <option value="20">20 kg bar</option>
+              <option value="40" selected>40 kg bar</option>
+              <option value="60">60 kg bar</option>
+            </select>
+            <button class="button button-dark" id="repStart" type="button">Start set</button>
+            <button class="button rep-lift-button" id="repLift" type="button" disabled>Lift!</button>
+          </div>
+          <p class="rep-game-message" id="repMessage" role="status" aria-live="polite">Ready when you are. Pick a weight and start your set.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="wrap quote-inner"><div class="eyebrow">Real people. Real progress.</div><blockquote>“I came in wanting to get stronger. I didn’t expect to find a whole community that makes me want to show up.”</blockquote><cite>JAMIE R. &nbsp;·&nbsp; FORGE MEMBER SINCE 2022</cite></div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap"><div class="section-heading"><div><div class="eyebrow">Good questions</div><h2>We’ve got you.</h2></div><p>Wondering if FORGE is the right fit? Here are a few things people often ask before their first visit.</p></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I try the gym before joining?</span><span>＋</span></button><div class="faq-answer">Absolutely. Your first week is on us. Come check out the space, try a class, and meet the crew — no pressure, no awkward sales pitch.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>I'm new to working out. Will I fit in?</span><span>＋</span></button><div class="faq-answer">You’ll fit right in. Our coaches are great at helping beginners feel comfortable, and every class offers options so you can move at your own pace.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I change or cancel my membership?</span><span>＋</span></button><div class="faq-answer">Life changes — we get it. You can update or cancel your membership with 30 days’ notice. Just talk to our team and we’ll make it easy.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>What should I bring for my first visit?</span><span>＋</span></button><div class="faq-answer">Just bring comfortable workout clothes, clean shoes, and a water bottle. We’ll take care of the rest and show you around when you arrive.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div><a class="brand" href="#home"><span class="brand-mark">F</span>FORGE</a><p class="footer-about">A space to get stronger, find your people, and feel good in your own skin. Come as you are. Leave a little stronger.</p></div>
+        <div class="footer-links">
+          <div><strong>FIND US</strong><p>214 Waverly Street</p><p>Brooklyn, NY 11205</p><p>Mon–Sun · 5am–10pm</p></div>
+          <div><strong>GET IN TOUCH</strong><a href="mailto:hello@forgefitness.example">hello@forgefitness.example</a><a href="tel:+17185550182">(718) 555-0182</a><a href="#faq">Questions? We’re here.</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 FORGE FITNESS. MADE FOR YOU.</span><span>MOVE WELL. BE KIND. KEEP GOING.</span></div>
+    </div>
+  </footer>
+
+  <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+      <div class="eyebrow">Come see what feels possible</div>
+      <h2 id="modalTitle">Your first week<br>is on us.</h2>
+      <p>Drop us a note and our team will be in touch to get your free week started.</p>
+      <form class="join-form" id="joinForm">
+        <div><label for="joinName">Your name</label><input id="joinName" name="name" autocomplete="name" placeholder="Alex Morgan" required></div>
+        <div><label for="joinEmail">Email address</label><input id="joinEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required></div>
+        <div><label for="joinInterest">I’m interested in</label><select id="joinInterest" name="interest"><option>Show me around</option><option>Open Gym</option><option>All Access</option><option>1:1 Coaching</option></select></div>
+        <button class="button" type="submit">Get my free week <span>↗</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const modal = document.getElementById("joinModal");
+    const joinInterest = document.getElementById("joinInterest");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3600);
+    }
+
+    function openModal(plan) {
+      if (plan) joinInterest.value = plan;
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+      document.getElementById("joinName").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll("[data-join]").forEach((button) => {
+      button.addEventListener("click", () => openModal(button.dataset.plan));
+    });
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.getElementById("joinForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("joinName").value.trim();
+      if (!name) return;
+      closeModal();
+      event.currentTarget.reset();
+      showToast(`You're on your way, ${name.split(" ")[0]}! Our team will be in touch soon.`);
+    });
+
+    document.querySelectorAll("[data-billing]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const period = button.dataset.billing;
+        document.querySelectorAll("[data-billing]").forEach((option) => {
+          const active = option === button;
+          option.classList.toggle("active", active);
+          option.setAttribute("aria-pressed", String(active));
+        });
+        document.querySelectorAll(".price").forEach((price) => {
+          price.innerHTML = `$${price.dataset[period]}<small> / month</small>`;
+        });
+      });
+    });
+
+    document.getElementById("bmiForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const height = Number(document.getElementById("height").value);
+      const weight = Number(document.getElementById("weight").value);
+      const result = document.getElementById("bmiResult");
+      if (height < 100 || height > 250 || weight < 25 || weight > 350) {
+        result.innerHTML = "Enter a height from 100–250 cm and a weight from 25–350 kg.";
+        result.classList.add("show");
+        return;
+      }
+      const bmi = weight / ((height / 100) ** 2);
+      let category = "above the standard range";
+      if (bmi < 18.5) category = "below the standard range";
+      else if (bmi < 25) category = "within the standard range";
+      else if (bmi >= 30) category = "above the standard range";
+      result.innerHTML = `Your BMI is <strong>${bmi.toFixed(1)}</strong> — ${category}. BMI is a general reference, not a diagnosis.`;
+      result.classList.add("show");
+    });
+
+    document.querySelectorAll(".faq-question").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const isOpen = item.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    const repGame = document.getElementById("repGame");
+    const repTimer = document.getElementById("repTimer");
+    const repMarker = document.getElementById("repMarker");
+    const repCount = document.getElementById("repCount");
+    const repStreak = document.getElementById("repStreak");
+    const repVolume = document.getElementById("repVolume");
+    const repMessage = document.getElementById("repMessage");
+    const repStart = document.getElementById("repStart");
+    const repLift = document.getElementById("repLift");
+    const repWeight = document.getElementById("repWeight");
+    const deadliftPose = document.getElementById("deadliftPose");
+    const deadliftHeadMotion = document.getElementById("deadliftHeadMotion");
+    let repGameRunning = false;
+    let repGameSeconds = 30;
+    let repPosition = 4;
+    let repDirection = 1;
+    let repGoodCount = 0;
+    let repCurrentStreak = 0;
+    let repBestStreak = 0;
+    let repMoveInterval;
+    let repClockInterval;
+    let repLiftTimeout;
+
+    function renderRepTimer() {
+      repTimer.textContent = `00:${String(repGameSeconds).padStart(2, "0")}`;
+    }
+
+    function finishRepGame() {
+      repGameRunning = false;
+      window.clearInterval(repClockInterval);
+      window.clearInterval(repMoveInterval);
+      repStart.disabled = false;
+      repStart.textContent = "Play again";
+      repLift.disabled = true;
+      repWeight.disabled = false;
+      repMessage.textContent = `Set complete — ${repGoodCount} good ${repGoodCount === 1 ? "rep" : "reps"} and ${repGoodCount * Number(repWeight.value)} kg moved.`;
+    }
+
+    repStart.addEventListener("click", () => {
+      if (repGameRunning) return;
+      repGameRunning = true;
+      repGameSeconds = 30;
+      repPosition = 4;
+      repDirection = 1;
+      repGoodCount = 0;
+      repCurrentStreak = 0;
+      repBestStreak = 0;
+      repCount.textContent = "0";
+      repStreak.textContent = "0";
+      repVolume.textContent = "0 kg";
+      repMarker.style.left = `${repPosition}%`;
+      renderRepTimer();
+      repMessage.textContent = "Set started — time your lifts with the green zone.";
+      repStart.disabled = true;
+      repLift.disabled = false;
+      repWeight.disabled = true;
+
+      repMoveInterval = window.setInterval(() => {
+        repPosition += repDirection * 1.7;
+        if (repPosition >= 96 || repPosition <= 4) {
+          repDirection *= -1;
+          repPosition = Math.max(4, Math.min(96, repPosition));
+        }
+        repMarker.style.left = `${repPosition}%`;
+      }, 45);
+
+      repClockInterval = window.setInterval(() => {
+        repGameSeconds -= 1;
+        renderRepTimer();
+        if (repGameSeconds <= 0) finishRepGame();
+      }, 1000);
+    });
+
+    repLift.addEventListener("click", () => {
+      if (!repGameRunning) return;
+      if (repPosition >= 42 && repPosition <= 60) {
+        repGoodCount += 1;
+        repCurrentStreak += 1;
+        repBestStreak = Math.max(repBestStreak, repCurrentStreak);
+        repCount.textContent = String(repGoodCount);
+        repStreak.textContent = String(repBestStreak);
+        repVolume.textContent = `${repGoodCount * Number(repWeight.value)} kg`;
+        repMessage.textContent = repPosition >= 46 && repPosition <= 56
+          ? "Perfect lift — right in the sweet spot!"
+          : "Nice lift — you hit the green zone!";
+        repGame.classList.remove("lifted");
+        window.clearTimeout(repLiftTimeout);
+        window.requestAnimationFrame(() => repGame.classList.add("lifted"));
+        repLiftTimeout = window.setTimeout(() => repGame.classList.remove("lifted"), 760);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          deadliftPose.beginElement();
+          deadliftHeadMotion.beginElement();
+        }
+      } else {
+        repCurrentStreak = 0;
+        repMessage.textContent = repPosition < 42 ? "Too early — wait for the green zone." : "Too late — catch it on the next pass.";
+      }
+    });
+  </script>
+</body>
+</html>
