@@ -157,6 +157,8 @@
     .modal-close { position: absolute; top: 15px; right: 15px; width: 35px; height: 35px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 20px; }
     .join-form { display: grid; gap: 13px; margin-top: 24px; }
     .join-form .button { width: 100%; margin-top: 4px; }
+    .join-form .button:disabled { opacity: .65; cursor: wait; }
+    .form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     .toast { position: fixed; z-index: 60; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 15px 20px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -447,11 +449,12 @@
       <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
       <div class="eyebrow">Come see what feels possible</div>
       <h2 id="modalTitle">Your first week<br>is on us.</h2>
-      <p>Drop us a note and our team will be in touch to get your free week started.</p>
+      <p>Share your details and we’ll email a confirmation to the address you provide.</p>
       <form class="join-form" id="joinForm">
         <div><label for="joinName">Your name</label><input id="joinName" name="name" autocomplete="name" placeholder="Alex Morgan" required></div>
-        <div><label for="joinEmail">Email address</label><input id="joinEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required></div>
+        <div><label for="joinEmail">Email address</label><input id="joinEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="alex@example.com" required></div>
         <div><label for="joinInterest">I’m interested in</label><select id="joinInterest" name="interest"><option>Show me around</option><option>Open Gym</option><option>All Access</option><option>1:1 Coaching</option></select></div>
+        <div class="form-trap" aria-hidden="true"><label for="joinWebsite">Leave this field empty</label><input id="joinWebsite" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="button" type="submit">Get my free week <span>↗</span></button>
       </form>
     </div>
@@ -495,13 +498,47 @@
       if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
     });
 
-    document.getElementById("joinForm").addEventListener("submit", (event) => {
+    document.getElementById("joinForm").addEventListener("submit", async (event) => {
       event.preventDefault();
-      const name = document.getElementById("joinName").value.trim();
-      if (!name) return;
-      closeModal();
-      event.currentTarget.reset();
-      showToast(`You're on your way, ${name.split(" ")[0]}! Our team will be in touch soon.`);
+      const form = event.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+
+      try {
+        const response = await fetch("/api/trial", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("joinName").value.trim(),
+            email: document.getElementById("joinEmail").value.trim(),
+            interest: joinInterest.value,
+            website: document.getElementById("joinWebsite").value.trim()
+          })
+        });
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error("The email service isn't running. Start the site with npm start instead of Live Server.");
+        }
+        if (!response.ok) throw new Error(result.error || "We couldn't send your confirmation. Please try again.");
+
+        const firstName = document.getElementById("joinName").value.trim().split(/\s+/)[0];
+        closeModal();
+        form.reset();
+        showToast(`Thanks, ${firstName}! Check your inbox for our confirmation.`);
+      } catch (error) {
+        console.error("Trial confirmation request failed:", error);
+        const message = error instanceof TypeError
+          ? "Couldn't reach the email service. Start the site with npm start and try again."
+          : error.message || "We couldn't send your confirmation. Please try again.";
+        showToast(message);
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+      }
     });
 
     document.querySelectorAll("[data-billing]").forEach((button) => {
